@@ -259,6 +259,14 @@ section {
     font-size: 1.3rem;
 }
 
+
+/* BOTÓN CHOOSE PATH */
+.card .btn {
+    display: inline-block;
+
+    margin-top: 25px;
+}
+
 /* PRICING */
 
 .pricing-container {
