@@ -41,7 +41,14 @@
             <ul>
                 <li><a href="./index.html">Home</a></li>
                 <li><a href="./pages/contact.html">Contact</a></li>
+                <!-- CONTADOR CARRITO -->
+                <li>
+                    <a href="./pages/carrito.html">
+                        Carrito (<span id="contador-carrito">0</span>)
+                    </a>
+                </li>
             </ul>
+    
         </nav>
     
     </header>
@@ -70,44 +77,44 @@
             <p class="parrafo">Check out our learning paths and find the perfect course for you.</p>
         </section>
 
+        <!-- PRODUCTOS -->
         <section>
             <h2 class="titulo-productos text-secondary">Our Courses</h2>
-            <div class="contenedor-tarjetas">
-                <article class="card text-secondary">
-                    <img src="./images/business.png" alt="business english">
-                    <h3>Business English</h3>
-                    <p class="parrafo">Communicate professionally in meetings and emails.</p>
-                    <a href="#pricing" class="btn">
-                        Choose Path
-                    </a>
-                </article>
-
-                <article class="card text-secondary">
-                    <img src="./images/IT.png" alt="english for IT">
-                    <h3>English for IT</h3>
-                    <p class="parrafo">Boost your career in tech with better English.</p>
-                    <a href="#pricing" class="btn">
-                        Choose Path
-                    </a>
-                </article>
-
-                <article class="card text-secondary">
-                    <img src="./images/general.png" alt="general english">
-                    <h3>General English</h3>
-                    <p class="parrafo">Feel more confident using English in everyday situations.</p>
-                    <a href="#pricing" class="btn">
-                        Choose Path
-                    </a>
-                </article>
-
-                <article class="card text-secondary">
-                    <img src="./images/speaking.png" alt="conversation path">
-                    <h3>Conversation Practice</h3>
-                    <p class="parrafo">Gain confidence and fluency through real conversations.</p>
-                    <a href="#pricing" class="btn">
-                        Choose Path
-                    </a>
-                </article>
+        
+            <!-- CONTENEDOR DINÁMICO -->
+            <div id="contenedor-tarjetas" class="contenedor-tarjetas">
+        
+                <!-- 🧊 CARDS ORIGINALES (AHORA COMENTADAS) -->
+        
+                <!--
+                    <article class="card text-secondary">
+                        <img src="./images/business.png" alt="business english">
+                        <h3>Business English</h3>
+                        <p class="parrafo">Communicate professionally in meetings and emails.</p>
+                        <a href="#pricing" class="btn">Choose Path</a>
+                    </article>
+        
+                    <article class="card text-secondary">
+                        <img src="./images/IT.png" alt="english for IT">
+                        <h3>English for IT</h3>
+                        <p class="parrafo">Boost your career in tech with better English.</p>
+                        <a href="#pricing" class="btn">Choose Path</a>
+                    </article>
+        
+                    <article class="card text-secondary">
+                        <img src="./images/general.png" alt="general english">
+                        <h3>General English</h3>
+                        <p class="parrafo">Feel more confident using English in everyday situations.</p>
+                        <a href="#pricing" class="btn">Choose Path</a>
+                    </article>
+        
+                    <article class="card text-secondary">
+                        <img src="./images/speaking.png" alt="conversation path">
+                        <h3>Conversation Practice</h3>
+                        <p class="parrafo">Gain confidence and fluency through real conversations.</p>
+                        <a href="#pricing" class="btn">Choose Path</a>
+                    </article>
+                    -->
 
             </div>
         </section>
@@ -186,6 +193,12 @@
             </ul>
         </nav>
     </footer>
+
+    <a href="#" class="back-to-top">↑</a>
+
+
+    <!-- SCRIPT JS -->
+    <script type="module" src="./js/index.js"></script>
 </body>
 
 </html>
