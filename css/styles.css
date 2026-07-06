@@ -4,8 +4,12 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    
 }
 
+html {
+    scroll-behavior: smooth;
+}
 /* VARIABLES */
 
 :root {
@@ -26,6 +30,15 @@ body {
     font-family: "Open Sans", sans-serif;
 
     line-height: 1.7;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    /* Hace que el contenido principal crezca y empuje al footer hacia abajo */
 }
 
 /* TIPOGRAFÍA */
@@ -113,9 +126,11 @@ header {
 .header-nav ul {
     display: flex;
 
-    gap: 25px;
+    gap: 35px;
 
     list-style: none;
+
+    align-items: center;
 }
 
 .header-nav a {
@@ -123,8 +138,9 @@ header {
 
     text-decoration: none;
 
-    font-size: 1rem;
+    font-size: 1.15rem;
     font-weight: 600;
+    letter-spacing: 0.5px;
 
     transition: color 0.3s ease;
 }
@@ -158,15 +174,19 @@ section {
 }
 
 .hero-intro {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
 
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 
     text-transform: uppercase;
 
     color: var(--soft-orange);
 
-    margin-bottom: 8px;
+    margin-top: 40px;
+
+    margin-bottom: 15px;
+
+    font-weight: 600;
 }
 
 /* SECTION IMAGES */
@@ -174,7 +194,7 @@ section {
 .section-image {
     width: 100%;
 
-    max-width: 500px;
+    max-width: 750px;
 
     height: auto;
 
@@ -297,6 +317,8 @@ section {
     gap: 30px;
 
     margin-top: 40px;
+
+    margin-bottom: 60px;
 }
 
 /* PRICE CARD */
@@ -378,6 +400,42 @@ section {
     resize: vertical;
 }
 
+
+/* TOAST CONTAINER */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e2a47;
+    /* azul oscuro */
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* CUANDO SE MUESTRA */
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ICONO */
+.toast::before {
+    content: "✔";
+    color: #2ecc71;
+    /* verde */
+    font-weight: bold;
+}
+
 /* FOOTER */
 
 footer {
@@ -387,7 +445,9 @@ footer {
 
     padding: 40px 20px;
 
-    margin-top: 80px;
+    margin-top: auto;
+
+    padding-top: 40px;
 }
 
 /* SOCIAL ICONS */
@@ -414,6 +474,87 @@ footer {
     transform: scale(1.1);
 }
 
+
+/* BACK TO TOP */
+
+.back-to-top {
+    position: fixed;
+
+    bottom: 15px;
+    right: 15px;
+
+    background-color: var(--teal);
+    color: white;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+
+    font-size: 1.3rem;
+    font-weight: bold;
+
+    opacity: 0.9;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+    transition: all 0.3s ease;
+
+    z-index: 1000;
+}
+
+.back-to-top:hover {
+    background-color: var(--soft-orange);
+
+    transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   NOTIFICACIONES FLOTANTES (TOASTS) - FORZADO
+   ========================================== */
+
+.toast {
+    position: fixed !important;
+    bottom: -80px !important;
+    /* Empieza bien abajo, escondido */
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    /* Lo centra en la pantalla */
+    background-color: #1e293b !important;
+    /* Fondo oscuro elegante */
+    color: #ffffff !important;
+    padding: 14px 28px !important;
+    border-radius: 8px !important;
+    font-family: 'Open Sans', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3) !important;
+    /* Sombra pronunciada */
+    z-index: 99999 !important;
+    /* Por encima de absolutamente todo */
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s all !important;
+    /* Animación con efecto rebote */
+    border-left: 5px solid #4caf50 !important;
+    /* Barra verde brillante de éxito */
+}
+
+/* Cuando tu JS le agrega la clase .show */
+.toast.show {
+    bottom: 40px !important;
+    /* Sube y se acomoda a 40px del borde inferior */
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
 /* TABLET */
 
 @media (min-width: 768px) {
@@ -434,14 +575,31 @@ footer {
 
 /* DESKTOP */
 
+/* DESKTOP - OPCIÓN 2X2 GRID */
+@media (min-width: 1024px) {
+    .contenedor-tarjetas {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(300px, 400px));
+        /* Crea 2 columnas perfectas */
+        justify-content: center;
+        /* Centra el bloque entero en la pantalla */
+        gap: 40px;
+        /* Un poco más de espacio entre tarjetas */
+        max-width: 1000px;
+        /* Evita que las tarjetas se estiren infinitamente */
+        margin: 40px auto 0 auto;
+        /* Centra el contenedor con margen superior */
+    }
+}
+
+
 @media (min-width: 1024px) {
 
-    .contenedor-tarjetas {
-        flex-direction: row;
+    .back-to-top {
+        width: 55px;
+        height: 55px;
 
-        flex-wrap: wrap;
-
-        justify-content: center;
+        font-size: 1.5rem;
     }
 
 }
