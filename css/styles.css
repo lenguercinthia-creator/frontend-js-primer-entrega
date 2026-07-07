@@ -516,9 +516,8 @@ footer {
 }
 
 
-/* ==========================================
-   NOTIFICACIONES FLOTANTES (TOASTS) - FORZADO
-   ========================================== */
+
+/* NOTIFICACIONES FLOTANTES (TOASTS) | me ayudó la AI con esto*/
 
 .toast {
     position: fixed !important;
@@ -547,7 +546,7 @@ footer {
     /* Barra verde brillante de éxito */
 }
 
-/* Cuando tu JS le agrega la clase .show */
+/* Cuando JS le agrega la clase .show */
 .toast.show {
     bottom: 40px !important;
     /* Sube y se acomoda a 40px del borde inferior */
@@ -575,23 +574,21 @@ footer {
 
 /* DESKTOP */
 
-/* DESKTOP - OPCIÓN 2X2 GRID */
+/* DESKTOP - OPCIÓN 2X2 GRID */ 
 @media (min-width: 1024px) {
     .contenedor-tarjetas {
         display: grid;
-        grid-template-columns: repeat(2, minmax(300px, 400px));
-        /* Crea 2 columnas perfectas */
+        /* auto-fit hace que si hay un solo elemento se centre, y si hay más arme las 2 columnas */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 400px));
         justify-content: center;
-        /* Centra el bloque entero en la pantalla */
+        /* Centra el bloque entero */
+        justify-items: center;
+        /* 🆕 Centra las tarjetas individualmente dentro de su celda */
         gap: 40px;
-        /* Un poco más de espacio entre tarjetas */
         max-width: 1000px;
-        /* Evita que las tarjetas se estiren infinitamente */
         margin: 40px auto 0 auto;
-        /* Centra el contenedor con margen superior */
     }
 }
-
 
 @media (min-width: 1024px) {
 
